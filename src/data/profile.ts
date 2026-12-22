@@ -6,6 +6,4 @@ export const profile = {
   github: 'https://github.com/mrinaldevnath',
   linkedin: 'https://in.linkedin.com/in/mrinaldevnath',
   instagram: 'https://www.instagram.com/craft_n_sketches/',
-  // Your GitHub picture
-  photo: 'https://github.com/mrinaldevnath.png',
 };

@@ -14,6 +14,8 @@
       try {
         if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
       } catch (e) {}
+      // The page arrives as the home page, so wait for the script when the link is to Publications.
+      if (location.hash === '#publications') document.documentElement.style.visibility = 'hidden';
     </script>
   </head>
   <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 antialiased selection:bg-indigo-100 selection:text-indigo-800 dark:selection:bg-indigo-900 dark:selection:text-indigo-200">

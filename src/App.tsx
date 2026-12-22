@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Publications from './components/Publications';
@@ -10,9 +10,15 @@ const readHash = () => decodeURIComponent(window.location.hash.slice(1));
 const viewFor = (hash: string) => (hash === 'publications' ? 'publications' : 'home');
 
 const App: React.FC = () => {
-  const [hash, setHash] = useState(readHash);
-  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [hash, setHash] = useState('');
+  const [isDark, setIsDark] = useState(false);
   const view = viewFor(hash);
+  const shownView = useRef(view);
+
+  useLayoutEffect(() => {
+    setHash(readHash());
+    setIsDark(document.documentElement.classList.contains('dark'));
+  }, []);
 
   useEffect(() => {
     const update = () => setHash(readHash());
@@ -22,11 +28,14 @@ const App: React.FC = () => {
 
   // After switching pages, go to the section in the address, or to the top.
   useLayoutEffect(() => {
+    if (view === shownView.current) return;
+    shownView.current = view;
     const target = view === 'home' && hash ? document.getElementById(hash) : null;
     if (target) target.scrollIntoView({ behavior: 'instant' });
     else window.scrollTo({ top: 0, behavior: 'instant' });
     document.title =
       view === 'publications' ? 'Publications - Mrinal Devnath' : 'Mrinal Devnath - Research Portfolio';
+    document.documentElement.style.visibility = '';
   }, [view]);
 
   const toggleTheme = () => {

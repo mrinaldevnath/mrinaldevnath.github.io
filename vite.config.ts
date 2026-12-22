@@ -1,7 +1,9 @@
 import react from '@vitejs/plugin-react';
 import autoprefixer from 'autoprefixer';
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
 import tailwindcss from 'tailwindcss';
-import { defineConfig, type Plugin } from 'vite';
+import { createServer, defineConfig, type Plugin } from 'vite';
 import { parsePublications } from './src/data/bibtex';
 
 // Turns src/data/publications.bib into the list of papers when the site is built.
@@ -11,6 +13,25 @@ const publications = (): Plugin => ({
   transform(code, id) {
     if (!id.endsWith('.bib')) return;
     return { code: `export default ${JSON.stringify(parsePublications(code))}`, map: null };
+  },
+});
+
+// Writes the home page into index.html when the site is built, so it shows without waiting for the script.
+const prerender = (): Plugin => ({
+  name: 'prerender',
+  apply: 'build',
+  async transformIndexHtml(html) {
+    const server = await createServer({
+      configFile: false,
+      appType: 'custom',
+      server: { middlewareMode: true, hmr: false, ws: false },
+      optimizeDeps: { noDiscovery: true },
+      plugins: [publications(), react()],
+    });
+    const { default: App } = await server.ssrLoadModule('/src/App.tsx');
+    const page = renderToString(createElement(App));
+    await server.close();
+    return html.replace('<div id="root"></div>', () => `<div id="root">${page}</div>`);
   },
 });
 
@@ -40,6 +61,6 @@ const tailwind = tailwindcss({
 export default defineConfig({
   base: './',
   server: { port: 3000 },
-  plugins: [publications(), react()],
+  plugins: [publications(), react(), prerender()],
   css: { postcss: { plugins: [tailwind, autoprefixer()] } },
 });
