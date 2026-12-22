@@ -20,8 +20,8 @@ const Hero: React.FC = () => {
             <img
               src="./photo.webp"
               alt={profile.name}
-              width={460}
-              height={460}
+              width={800}
+              height={800}
               className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
           </div>
