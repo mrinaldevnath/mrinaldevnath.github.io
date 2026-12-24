@@ -7,10 +7,10 @@ import App from './App';
 const root = document.getElementById('root')!;
 const app = (
   <React.StrictMode>
-    <App />
+    <App path={window.location.pathname} />
   </React.StrictMode>
 );
 
-// The built site already contains the home page; `npm run dev` starts empty.
+// The built site already contains the page; `npm run dev` starts empty.
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);

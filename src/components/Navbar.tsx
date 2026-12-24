@@ -3,7 +3,7 @@ import { Menu, X, Sun, Moon, FileText } from 'lucide-react';
 import { profile } from '../data/profile';
 
 interface NavbarProps {
-  view: 'home' | 'publications';
+  view: 'home' | 'publications' | 'blog';
   isDark: boolean;
   toggleTheme: () => void;
 }
@@ -15,6 +15,7 @@ const navItems = [
   { name: 'Experience', id: 'experience' },
   { name: 'Education', id: 'education' },
   { name: 'Projects', id: 'projects' },
+  { name: 'Blog', id: 'blog' },
   { name: 'Leadership', id: 'leadership' },
   { name: 'Skills', id: 'skills' },
 ];
@@ -52,7 +53,7 @@ const Navbar: React.FC<NavbarProps> = ({ view, isDark, toggleTheme }) => {
     return () => window.removeEventListener('keydown', close);
   }, [isOpen]);
 
-  const active = view === 'publications' ? 'publications' : section;
+  const active = view === 'home' ? section : view;
   const themeButton = (
     <button
       onClick={toggleTheme}
@@ -74,7 +75,7 @@ const Navbar: React.FC<NavbarProps> = ({ view, isDark, toggleTheme }) => {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
-          href="#home"
+          href="/#home"
           onClick={() => setIsOpen(false)}
           className={`mr-4 shrink-0 text-xl font-bold tracking-tight transition-colors ${
             scrolled ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-900 dark:text-white'
@@ -88,7 +89,7 @@ const Navbar: React.FC<NavbarProps> = ({ view, isDark, toggleTheme }) => {
           {navItems.slice(1).map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={`/#${item.id}`}
               aria-current={active === item.id ? 'true' : undefined}
               className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                 active === item.id
@@ -131,7 +132,7 @@ const Navbar: React.FC<NavbarProps> = ({ view, isDark, toggleTheme }) => {
           {navItems.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={`/#${item.id}`}
               onClick={() => setIsOpen(false)}
               className={`block border-b border-slate-100 py-3 text-base font-medium dark:border-slate-800 ${
                 active === item.id ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-600 dark:text-slate-300'

@@ -5,6 +5,7 @@ import RecentPublications from './RecentPublications';
 import Experience from './Experience';
 import Education from './Education';
 import Projects from './Projects';
+import Blog from './Blog';
 import Leadership from './Leadership';
 import Skills from './Skills';
 
@@ -17,6 +18,7 @@ const Home: React.FC = () => {
       <Experience />
       <Education />
       <Projects />
+      <Blog />
       <Leadership />
       <Skills />
     </>

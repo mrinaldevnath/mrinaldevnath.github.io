@@ -18,7 +18,7 @@ const Hero: React.FC = () => {
             className={`relative h-52 w-52 overflow-hidden border-4 border-white bg-gradient-to-br from-purple-100 via-indigo-100 to-blue-100 shadow-2xl shadow-indigo-900/20 transition-all duration-500 dark:border-slate-800 dark:from-purple-900/60 dark:via-indigo-900/60 dark:to-blue-900/60 md:h-72 md:w-72 lg:h-[22rem] lg:w-[22rem] ${blob}`}
           >
             <img
-              src="./photo.png"
+              src="/photo.png"
               alt={profile.name}
               width={704}
               height={704}

@@ -40,6 +40,56 @@
   .link {
     @apply font-medium text-indigo-600 transition-colors hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300;
   }
+
+  /* The text of a blog post */
+  .post {
+    @apply text-lg leading-relaxed text-slate-700 dark:text-slate-300;
+  }
+
+  .post > * + * {
+    @apply mt-5;
+  }
+
+  .post h2 {
+    @apply mt-12 text-balance text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 md:text-3xl;
+  }
+
+  .post h3 {
+    @apply mt-8 text-xl font-bold text-slate-900 dark:text-slate-100;
+  }
+
+  .post a {
+    @apply font-medium text-indigo-600 underline decoration-indigo-300 decoration-1 underline-offset-4 transition-colors hover:text-indigo-800 hover:decoration-indigo-600 dark:text-indigo-400 dark:decoration-indigo-700 dark:hover:text-indigo-300 dark:hover:decoration-indigo-400;
+  }
+
+  .post ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+
+  .post ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+
+  .post blockquote {
+    @apply border-l-4 border-indigo-200 pl-5 text-slate-600 dark:border-indigo-800 dark:text-slate-400;
+  }
+
+  .post figure {
+    @apply my-9;
+  }
+
+  .post figure:first-child {
+    @apply mt-0;
+  }
+
+  /* Tall photos stay short enough to see whole */
+  .post img {
+    @apply mx-auto h-auto max-h-[36rem] w-auto rounded-xl;
+  }
+
+  .post figcaption {
+    @apply mt-3 text-center text-base text-slate-500 dark:text-slate-400;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

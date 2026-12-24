@@ -2,22 +2,29 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Publications from './components/Publications';
+import BlogPost from './components/BlogPost';
 import Footer from './components/Footer';
 import BackgroundEffects from './components/BackgroundEffects';
+import posts from './data/posts';
 
-// The address decides what shows: #publications is its own page, everything else is a section of the home page.
+// The address decides what shows: /blog/<name>/ is a post, #publications is its own page,
+// and everything else is a section of the home page.
 const readHash = () => decodeURIComponent(window.location.hash.slice(1));
 const viewFor = (hash: string) => (hash === 'publications' ? 'publications' : 'home');
 
-const App: React.FC = () => {
+const App: React.FC<{ path: string }> = ({ path }) => {
+  const post = posts.find((p) => path.replace(/\/$/, '') === `/blog/${p.slug}`);
   const [hash, setHash] = useState('');
   const [isDark, setIsDark] = useState(false);
-  const view = viewFor(hash);
+  const view = post ? 'blog' : viewFor(hash);
   const shownView = useRef(view);
 
   useLayoutEffect(() => {
     setHash(readHash());
     setIsDark(document.documentElement.classList.contains('dark'));
+    // Coming from another page, open straight at the section in the address.
+    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (visit?.type === 'navigate') document.getElementById(readHash())?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   useEffect(() => {
@@ -54,7 +61,9 @@ const App: React.FC = () => {
       <BackgroundEffects />
       <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar view={view} isDark={isDark} toggleTheme={toggleTheme} />
-        <main className="flex-grow">{view === 'home' ? <Home /> : <Publications />}</main>
+        <main className="flex-grow">
+          {post ? <BlogPost post={post} /> : view === 'home' ? <Home /> : <Publications />}
+        </main>
         <Footer />
       </div>
     </div>
